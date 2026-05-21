@@ -1,0 +1,77 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="index.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Smythe&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="banner">
+        <h1>Zacky's Diner</h1>
+        <p>The best pizzas and burgers in town</p>
+      </div>
+    </header>
+    <main>
+      <div id="container" class="container"></div>
+      <div id="order-container" class="order-container">
+        <div class="order-card">
+          <p class="order-text">Your Order</p>
+          <div id="order-list" class="order-list"></div>
+          <div class="total-price">
+            <p>Total price:</p>
+            <span id="total-price">$25</span>
+          </div>
+
+          <button
+            type="submit"
+            id="order-complete-btn"
+            class="order-complete-btn"
+          >
+            Complete order
+          </button>
+        </div>
+      </div>
+    </main>
+    <section id="modal">
+      <div class="modal-card">
+        <h2>Enter card details</h2>
+        <form id="payment-form" action="">
+          <input
+            type="text"
+            name="name"
+            id="name"
+            placeholder="Enter your name"
+            required
+          />
+          <input
+            type="tel"
+            name="card"
+            id="card"
+            placeholder="Enter your card"
+            required
+          />
+          <input
+            type="password"
+            name="cvv"
+            id="cvv"
+            placeholder="Enter CVV"
+            required
+          />
+
+          <button id="pay-btn" type="submit">Pay Now</button>
+        </form>
+      </div>
+    </section>
+    
+    <script src="index.js" type="module"></script>
+  </body>
+</html>
