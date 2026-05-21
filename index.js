@@ -1,6 +1,8 @@
 import { menuArray } from "./data";
 
-const orderArr = []
+let orderArr = []
+const paymentForm = document.getElementById('payment-form')
+
 
 function getMenuHtml() {
   const menuList = menuArray.map((menu) => {
@@ -22,13 +24,14 @@ function getMenuHtml() {
 }
 
 
+
 function renderOrderlistHtml(items) {
   const orderListHtml = items.map((item) => {
     return `
         <div class="first-order">
               <div class="order-details">
                 <p>${item.name}</p>
-                <button class="remove-btn">remove</button>
+                <button id="remove-btn" class="remove-btn" data-remove="${item.id}">remove</button>
               </div>
               <span id="item-price">${item.price}</span>
             </div>
@@ -37,6 +40,8 @@ function renderOrderlistHtml(items) {
   ).join('');
   return orderListHtml
 }
+
+
 
 function getTotalPrice(itemArr) {
   const itemPrice = itemArr.map((prices) => {
@@ -48,10 +53,22 @@ function getTotalPrice(itemArr) {
   return totalItemPrice
 }
 
+
 function handleAddToOrder(e) {
   const button = e.target.closest('button')
   if (!button) return
+
+  if (button.classList.contains('remove-btn')) {
+    handleRemoveItem(button)
+    document.getElementById('order-list').innerHTML = renderOrderlistHtml(orderArr)
+    document.getElementById('total-price').textContent = getTotalPrice(orderArr)
+    if (orderArr.length === 0) {
+      document.getElementById('order-container').style.display = 'none'
+    }
+    return
+  }
   if (!button.dataset.add) return
+
   const clickedItem = menuArray.filter(function (menu) {
     return button.dataset.add === menu.id.toString()
   })
@@ -60,12 +77,19 @@ function handleAddToOrder(e) {
   document.getElementById('order-list').innerHTML = (renderOrderlistHtml(orderArr))
   document.getElementById('total-price').textContent = (getTotalPrice(orderArr))
 }
+
+function handleRemoveItem(itemClicked) {
+  orderArr = orderArr.filter((orderItem) => {
+    return orderItem.id.toString() !== itemClicked.dataset.remove
+  })
+}
+
 document.getElementById('order-complete-btn').addEventListener('click', (e) => {
   e.preventDefault()
   document.getElementById('modal').style.display = 'flex'
 })
 
-const paymentForm = document.getElementById('payment-form')
+
 
 paymentForm.addEventListener('submit', (e) => {
   e.preventDefault()
@@ -84,7 +108,6 @@ function getFormDetails(formData) {
   const card = paymentFormData.get('card')
   const cvv = paymentFormData.get('cvv')
   return name
-
 }
 
 
